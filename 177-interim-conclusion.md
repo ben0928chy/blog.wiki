@@ -1,170 +1,179 @@
 ```原文
-SA WG2 Meeting #177	S2-2610984
-12 - 16 October 2026, Prague, Czech	  												was S2-26010309
-Source: 	ZTE, Deutsche Telekom, ETRI, CATT, LG Electronics
-Title:	[KI#4 bullet 1, interim conclusion] Interim conclusion for KI#4 bullet 1
-Document for: 	Approval
+3GPP TSG-WG SA2 Meeting #177				S2-2610985
+Prague, CZ, 12th– 16th October, 2026	(revision of S2-xxxx)
+
+Source:	Huawei, HiSilicon, Jio Platform, China Mobile, ZTE, Nokia, Samsung, Interdigital, Ericsson, CATT
+Title:	[KI#4, bullet#2, Conclusion] Interim conclusion for bullet#2, KI#4
+Document for:	Approval
 Agenda item:	20.6.4
-Work Item:	FS_6G_ARC
-Abstract of the contribution:.
-
-1.	Analysis and proposals
-This paper is the merged paper from the following input contributions.
-20.6.4	S2-2610309
-P-CR	Approval	23.801-01: [KI#4 bullet 1, interim conclusion] Interim conclusion for KI#4 bullet 1	ZTE	Rel-20	FS_6G_ARC	Baseline for Bullet#1
-20.6.4	S2-2609372
-P-CR	Approval	23.801-01: [KI#4, bullet#1, Conclusion] Interim conclusion for bullet1, KI#4	CATT	Rel-20	FS_6G_ARC	Merge into S2-2610309
-20.6.4	S2-2609529
-P-CR	Approval	23.801-01: [KI#4, Bullet#1, conclusions]: Interim conclusions for Bullet #1	Nokia, Ericsson	Rel-20	FS_6G_ARC	Merge into S2-2610309
-20.6.4	S2-2609694
-P-CR	Approval	23.801-01: [KI#4, bullet#1,2, Conclusion] Interim conclusion for bullet#1,2, KI#4	China Mobile	Rel-20	FS_6G_ARC	Merge Bullet #1 related parts into S2-2610309
-
-Merge Bullet #2 related parts into S2-2610268
-20.6.4	S2-2609977
-P-CR	Approval	23.801-01: [KI#4, Bullet #1, Conclusion] Interim Agreements update for bullet #1	LG Electronics	Rel-20	FS_6G_ARC	Merge into S2-2610309
-20.6.4	S2-2610176
-P-CR	Approval	23.801-01: [KI#4, Bullet 1, Conclusion] Interim conclusions for bullet 1	ETRI	Rel-20	FS_6G_ARC	Merge into S2-2610309
-20.6.4	S2-2610271
-P-CR	Approval	23.801-01: [KI#4, bullet#1, Conclusion] Interim conclusion for bullet#1 KI#4	Huawei, HiSilicon	Rel-20	FS_6G_ARC	Merge into S2-2610309
-
-The following issues are addressed based on the above input paper.
-1.1 Protocol for interaction between 6G SMF and 6G UPF
-There are 3 options proposed by input paper:
-Option 1: PDU Session level control uses PFCP, Node level interaction uses SBI. This is proposed in ZTE paper
-Option 2: Full SBI. This is proposed in CATT paper
-Option 3: Full PFCP. This is proposed in Nokia/Ericsson paper.
-There are also other proposals to add EN and defer the decision.
-Proposal 1: Discuss which option can be captured as interim conclusion in the TR. 
-
-
-1.2 Capability awareness:
-The capabilities and services supported by the 6G UPF can be stored in the NRF, or can be exchanged over the 6G N4 interface. This part are discussed in both CATT paper and LG Electronic paper. 
-Proposal 2: Discuss whether to capture the both options as interim conclusion in the TR. 
-
-1.3 Other proposals for function split between 6G SM and 6G UP
-There are several different proposals to further update the function split, for example in Nokia/Ericsson paper, China Mobile paper, ETRI paper and Huawei paper. 
-Proposal 3: Discuss whether to capture these new bullets as interim conclusion in the TR. 
-
-
-2.	Text proposal
-It is proposed to agree the following changes vs. TR 23.801-01:
-* * * First Change * * * *
+Work Item / Release:	FS_6G_ARC / Rel-20
+Abstract of the document:
+This paper proposes conclusion for bullet#2 of KI#4.
+1. Introduction/Discussion
+This paper proposes conclusion for bullet#2 of KI#4. The following papers are merged into this paper:
+S2-2609694
+S2-2609434
+S2-2609373
+S2-2609543
+S2-2609765
+S2-2610044
+S2-2610310
+S2-2609557
+2. Text Proposal
+It is proposed to capture the following changes vs. TR 23.801-01-090.
+* * * * First change * * * *
+7	Interim agreements
+7.1	Agreed Principles
 7.1.4	Agreed Principles for KI#4
-6GC shall support CP and UP functional split. The following aspects shall be supported for normative work.
-Bullet #1: Enhance CP-UP functional split and interaction for better multi-vendor interoperability
-Function split between 6G SM and 6G UP:
-1.	The CP-UP functional split is maintained in 6G system: a 6G control plane function (6G SM) performs session-management decision making and selects and controls one or more 6G UP functions; the 6G UP function performs packet detection, forwarding, QoS enforcement and usage reporting.
-2.	Unnecessary options in CP-UP functional split are removed to simplify CP-UP interactions and multivendor interoperability:
--	6G SMF buffering is not supported in 6GS (according to clause 5.8.2.19 of TS 23.501 [2], SMF buffering is optional in 5GS, whereas UPF buffering is mandatory).
--	6G SMF constructing the End Marker packets in 6GS is not supported (according to clause 5.8.2.9 of TS 23.501 [2], "… constructing of end marker packets can either be done in the SMF or in the UPF.").
-3.	The rule-based mechanism (packet detection, forwarding action, QoS enforcement and usage reporting rules) is used as the baseline information model for 6G CP-UP interaction, independently of the protocol chosen for the interface, with enhancements if needed.
-Editor’s Note: the above bullet 3 will be coordinated with CT4 WG
-4.	For a given PDU Session, one 6G UPF can only be controlled by one 6G SMF/6G SMF Set.
+Bullet #2: Enhance user plane flexibility (by user plane function (re)selection) for different service requirements, session continuity and mobility with consideration of user plane function capability and path performance between access network and data network.
 
-Protocol for interface between 6G SMF and 6G UPF:
+Interim agreements for bullet#2 of KI#4 are as follows:
+1.	One NF type (i.e. xUPF) performs the 6G UP function. One reference point is defined between the UP NF(s) and the 6G SM NF(s) that select and control the UP function.
+Editor's note: The SM procedures and definition of xSMF is dependent on KI#1. 
+NOTE X:	Whether "6G XXX" or "xXXX" or other form of designation is used for the NFs and reference Points will be determined based on architecture conclusion.
+2.	The xUPF includes the following functionalities. Some or all of the xUPF functionalities may be supported in a single instance of a xUPF:
+-	Anchor point for Intra-/Inter-RAT mobility (when applicable).
+-	Allocation of UE IP address/prefix (if supported) in response to SMF request.
+-	External PDU Session point of interconnect to Data Network.
+-	Packet routing & forwarding (e.g. support of Uplink classifier to route traffic flows to an instance of a data network).
+-	Packet inspection (e.g. Application detection based on service data flow template, IP or MAC filter-based packet detection functionality).
+-	User Plane part of policy rule enforcement, e.g. Gating, Redirection, Traffic steering).
+-	Lawful intercept (UP collection).
+-	QoS handling for user plane, e.g. UL/DL rate enforcement.
+-	Downlink packet buffering and downlink data notification triggering.
+-	Service specific functionality (e.g.PDU set handling, MoQ relay, , CONNECT-UDP HTTP client functionality etc).
+NOTE X1:	What new service specific functionality is to be supported depends on the outcome of other KIs such as e.g. KI#5 (QoS). 
+Editor's note:	The above list is not complete, and additional functionality can be added.
+	The user plane of a PDU session may consist of one or more xUPFs with a single xUPF interfacing 6G RAN, for example, to allow different paths for traffic of different services, to split the UP functionality for a PDU Session among different xUPF instances. It is an xSMF decision to determine how the UP functionality for a PDU Session is distributed among the xUPF(s) serving a PDU Session and xSMF provides the corresponding instructions to the xUPF(s).
+	The 6G UPF performs UP processing functionality for a PDU Session by following the instructions received from xSMF. 
+For a PDU Session in 6G, the following xUPF roles can be present:
+-	xUPF having the interface towards RAN, detecting and forwarding traffic between RAN and anchor UPF. A single xUPF interfaces 6G RAN.
+-	xUPF acting as anchor UPF supporting interface towards DN, detecting and forwarding traffic
+-	xUPF acting as anchor UPF may forward traffic to another xUPF that has an interface to the DN and performs service specific treatment functionality to provide specific treatment for UE traffic. 
+Editor's note: Whether and how the UPF performing service specific treatment in the last bullet is treated as a separate role is FFS
+Editor’s Note: additional xUPF roles are FFS.
+NOTE X2: the name of the above mentioned xUPF roles is FFS.
+NOTE X3: The definition of Session Management Function for the control of xUPFs is to be discussed under KI#1.
+NOTE X4: It assumed there is no chaining for xUPF supporting service specific treatment functionality in a PDU Session.
+For a PDU session in 6G, a single xUPF having the interface towards RAN, anchor UPF and interface to DN, and any of the required UP functionalities is preferred to be selected, if such a xUPF cannot be selected, then separate xUPFs with different roles can be selected with a single xUPF interfacing 6G RAN.
+3.	UP path (re)selection based on path performance:
+-	Support path performance measurements between RAN and xUPFs and between xUPFs and the application server, e.g. incorporating transmission latency, jitter etc. The path measurement results are considered for selection of xUPFs for a 6G PDU session.
+Editor’s Note: Which QoS parameters to measure are FFS.
+Editor’s Note: How to maintain path performance measurement information (e.g. if a dedicated NF is needed) is FFS.
+Editor’s Note: Updates due to non-3GPP access will be based on the KI#11 outcomes.
+* * * * End of changes * * * *
 
-Capability awareness:
-1.	The capabilities and services supported by a 6G UPF are part of the NF profile of the 6G UPF registered in the 6G NRF, and the 6G SMF becomes aware of them as part of 6G UPF discovery and selection.
-2.	The capabilities and services supported by the 6G UPF may be exchanged over the interface with the 6G SMF.
-
-* * * End of Change * * * *
 ```
 以下按原文顺序逐段翻译，保留文档编号、技术缩写和条目结构。文中的“interim conclusion”统一译为“暂定结论”，“Editor’s Note（EN）”译为“编者注”。
+
+---
+以下按原文顺序逐段翻译，保留技术缩写、条目结构及编者注。“FFS（For Further Study）”统一译为“有待进一步研究”。
 
 ---
 
 ## 文档信息
 
-**SA WG2 第177次会议**  
-**文档编号：** S2-2610984  
-**会议时间：** 2026年10月12日至16日  
+**3GPP TSG-WG SA2 第177次会议**  
+**文档编号：** S2-2610985  
 **会议地点：** 捷克，布拉格  
-**原文档编号：** S2-26010309
+**会议时间：** 2026年10月12日至16日  
+**修订自：** S2-xxxx
 
-**来源：** 中兴通讯、德国电信、ETRI、CATT、LG Electronics  
-**标题：** [KI#4 第1项，暂定结论] KI#4 第1项的暂定结论  
+**来源：** 华为、海思、Jio Platform、中国移动、中兴通讯、诺基亚、三星、InterDigital、爱立信、CATT  
+**标题：** [KI#4，第2项，结论] KI#4 第2项的暂定结论  
 **文档用途：** 供批准  
 **议程项目：** 20.6.4  
-**工作项目：** FS_6G_ARC  
-**提案摘要：**（原文未提供内容）
+**工作项目／版本：** FS_6G_ARC／Rel-20
 
-## 1. 分析与提议
+**文档摘要：**  
+本文提出KI#4第2项的结论。
 
-本文由以下输入提案合并而成。
+## 1. 引言／讨论
 
-| 议程项目 | 文档编号 | 类型／用途 | 标题 | 来源 | 版本／工作项目 | 合并安排 |
-|---|---|---|---|---|---|---|
-| 20.6.4 | S2-2610309 | P-CR／供批准 | 23.801-01：[KI#4 第1项，暂定结论] KI#4 第1项的暂定结论 | 中兴通讯 | Rel-20／FS_6G_ARC | 作为第1项的基准文稿 |
-| 20.6.4 | S2-2609372 | P-CR／供批准 | 23.801-01：[KI#4，第1项，结论] KI#4 第1项的暂定结论 | CATT | Rel-20／FS_6G_ARC | 合并至 S2-2610309 |
-| 20.6.4 | S2-2609529 | P-CR／供批准 | 23.801-01：[KI#4，第1项，结论] 第1项的暂定结论 | 诺基亚、爱立信 | Rel-20／FS_6G_ARC | 合并至 S2-2610309 |
-| 20.6.4 | S2-2609694 | P-CR／供批准 | 23.801-01：[KI#4，第1、2项，结论] KI#4 第1、2项的暂定结论 | 中国移动 | Rel-20／FS_6G_ARC | 将第1项相关内容合并至 S2-2610309；将第2项相关内容合并至 S2-2610268 |
-| 20.6.4 | S2-2609977 | P-CR／供批准 | 23.801-01：[KI#4，第1项，结论] 第1项暂定共识的更新 | LG Electronics | Rel-20／FS_6G_ARC | 合并至 S2-2610309 |
-| 20.6.4 | S2-2610176 | P-CR／供批准 | 23.801-01：[KI#4，第1项，结论] 第1项的暂定结论 | ETRI | Rel-20／FS_6G_ARC | 合并至 S2-2610309 |
-| 20.6.4 | S2-2610271 | P-CR／供批准 | 23.801-01：[KI#4，第1项，结论] KI#4 第1项的暂定结论 | 华为、海思 | Rel-20／FS_6G_ARC | 合并至 S2-2610309 |
+本文提出KI#4第2项的结论。以下提案已合并至本文：
 
-基于上述输入提案，本文讨论以下问题。
-
-### 1.1 6G SMF 与 6G UPF 之间交互所使用的协议
-
-输入提案提出了以下三种选项：
-
-**选项1：** PDU会话级控制使用PFCP，节点级交互使用SBI。该选项由中兴通讯的提案提出。
-
-**选项2：** 全部使用SBI。该选项由CATT的提案提出。
-
-**选项3：** 全部使用PFCP。该选项由诺基亚／爱立信的提案提出。
-
-此外，还有提案建议添加编者注（EN），并推迟作出决定。
-
-**提议1：** 讨论可将哪个选项作为暂定结论纳入TR。
-
-### 1.2 能力感知
-
-6G UPF支持的能力和服务可以存储在NRF中，也可以通过6G N4接口进行交换。CATT和LG Electronics的提案均讨论了这部分内容。
-
-**提议2：** 讨论是否将这两种选项均作为暂定结论纳入TR。
-
-### 1.3 关于6G SM与6G UP之间功能划分的其他提议
-
-有若干不同的提议建议进一步更新功能划分，例如诺基亚／爱立信、中国移动、ETRI和华为提案中的相关建议。
-
-**提议3：** 讨论是否将这些新增条目作为暂定结论纳入TR。
+- S2-2609694
+- S2-2609434
+- S2-2609373
+- S2-2609543
+- S2-2609765
+- S2-2610044
+- S2-2610310
+- S2-2609557
 
 ## 2. 文本提案
 
-建议同意对TR 23.801-01作出以下修改：
+建议将以下修改纳入TR 23.801-01-090。
 
 * * * 第一处修改 * * *
 
+## 7 暂定共识
+
+### 7.1 已达成一致的原则
+
 ### 7.1.4 KI#4 已达成一致的原则
 
-6G核心网（6GC）应支持控制面（CP）与用户面（UP）的功能分离。后续规范性工作应支持以下方面。
+**第2项：** 考虑用户面功能的能力以及接入网与数据网之间的路径性能，通过用户面功能的选择／重选，增强用户面的灵活性，以满足不同的业务需求、会话连续性和移动性要求。
 
-**第1项：增强CP-UP功能划分与交互，以更好地支持多厂商互操作。**
+KI#4第2项的暂定共识如下：
 
-#### 6G SM与6G UP之间的功能划分
+### 1. 用户面NF类型及参考点
 
-**1.** 6G系统保留CP-UP功能分离：6G控制面功能（6G SM）负责会话管理决策，并选择和控制一个或多个6G UP功能；6G UP功能负责报文检测、转发、QoS执行和用量报告。
+由一种NF类型（即xUPF）执行6G UP功能。在用户面NF与选择和控制用户面功能的6G SM NF之间，定义一个参考点。
 
-**2.** 移除CP-UP功能划分中不必要的可选项，以简化CP-UP交互和多厂商互操作：
+**编者注：** SM流程以及xSMF的定义取决于KI#1。
 
-- 6G系统（6GS）不支持由6G SMF进行缓冲。（根据TS 23.501 [2]第5.8.2.19节，在5G系统（5GS）中，SMF缓冲为可选功能，而UPF缓冲为必选功能。）
-- 6GS不支持由6G SMF构造结束标记（End Marker）报文。（根据TS 23.501 [2]第5.8.2.9节，“……结束标记报文既可以由SMF构造，也可以由UPF构造。”）
+**注X：** NF和参考点采用“6G XXX”“xXXX”还是其他形式的命名，将根据架构结论确定。
 
-**3.** 采用基于规则的机制（报文检测规则、转发动作规则、QoS执行规则和用量报告规则）作为6G CP-UP交互的基准信息模型，该模型独立于为此接口选择的协议，并可根据需要进行增强。
+### 2. xUPF的功能及角色
 
-**编者注：** 上述第3条将与CT4工作组协调。
+xUPF包含以下功能。单个xUPF实例可以支持其中部分或全部功能：
 
-**4.** 对于一个给定的PDU会话，一个6G UPF只能由一个6G SMF／6G SMF集合（6G SMF Set）控制。
+- 作为RAT内／RAT间移动性的锚点（如适用）。
+- 响应SMF请求，为UE分配IP地址／前缀（如果支持）。
+- 作为PDU会话与外部数据网互连的连接点。
+- 报文路由与转发，例如支持上行分类器，将业务流路由至某个数据网实例。
+- 报文检查，例如基于业务数据流模板的应用检测，以及基于IP或MAC过滤器的报文检测功能。
+- 执行策略规则中的用户面部分，例如门控、重定向、流量引导。
+- 合法监听（用户面数据采集）。
+- 用户面的QoS处理，例如上行／下行速率控制。
+- 下行报文缓冲及下行数据通知触发。
+- 业务特定功能，例如PDU集处理、MoQ中继、CONNECT-UDP HTTP客户端功能等。
 
-#### 6G SMF与6G UPF之间接口所使用的协议
+**注X1：** 需要支持哪些新的业务特定功能，取决于其他关键问题（KI）的研究结果，例如KI#5（QoS）。
 
-（原文此处仅有标题，未提供具体内容。）
+**编者注：** 上述列表尚不完整，可以增加其他功能。
 
-#### 能力感知
+一个PDU会话的用户面可以由一个或多个xUPF组成，其中仅有一个xUPF与6G RAN对接。例如，这种方式可以为不同业务的流量提供不同路径，或者将一个PDU会话的用户面功能分配到不同的xUPF实例上。由xSMF决定如何在为该PDU会话提供服务的各个xUPF之间分配用户面功能，并由xSMF向这些xUPF下发相应指令。
 
-**1.** 6G UPF支持的能力和服务，是该6G UPF在6G NRF中注册的NF配置文件（NF profile）的一部分；6G SMF在进行6G UPF发现和选择的过程中获知这些能力和服务。
+6G UPF遵循从xSMF接收到的指令，为PDU会话执行用户面处理功能。
 
-**2.** 6G UPF支持的能力和服务可以通过其与6G SMF之间的接口进行交换。
+对于6G中的一个PDU会话，可以存在以下xUPF角色：
+
+- **具有面向RAN接口的xUPF：** 检测并转发RAN与锚点UPF之间的流量。仅有一个xUPF与6G RAN对接。
+- **充当锚点UPF的xUPF：** 支持面向数据网（DN）的接口，并进行流量检测和转发。
+- 充当锚点UPF的xUPF可以将流量转发给另一个xUPF；后者具有连接DN的接口，并执行业务特定处理功能，为UE流量提供特定处理。
+
+**编者注：** 是否以及如何将最后一项中执行业务特定处理的UPF视为一种独立角色，有待进一步研究。
+
+**编者注：** 其他xUPF角色有待进一步研究。
+
+**注X2：** 上述xUPF角色的名称有待进一步研究。
+
+**注X3：** 用于控制xUPF的会话管理功能的定义，将在KI#1下讨论。
+
+**注X4：** 假设一个PDU会话中，支持业务特定处理功能的xUPF之间不存在链式串接。
+
+对于6G中的一个PDU会话，应优先选择一个同时具有面向RAN的接口、充当锚点UPF、具有连接DN的接口，并支持所需用户面功能的单一xUPF。如果无法选择到这样的xUPF，则可以选择承担不同角色的多个独立xUPF，但仍仅由一个xUPF与6G RAN对接。
+
+### 3. 基于路径性能的用户面路径选择／重选
+
+- 支持对RAN与xUPF之间，以及xUPF与应用服务器之间的路径性能进行测量，例如传输时延、抖动等。在为6G PDU会话选择xUPF时，应考虑路径测量结果。
+
+**编者注：** 需要测量哪些QoS参数，有待进一步研究。
+
+**编者注：** 如何维护路径性能测量信息，例如是否需要专门的NF，有待进一步研究。
+
+**编者注：** 因非3GPP接入而需要作出的更新，将基于KI#11的研究结果。
 
 * * * 修改结束 * * *
