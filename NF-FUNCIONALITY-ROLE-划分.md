@@ -1,3 +1,4 @@
+[TOC]
 # GPT 6.1 sol
 *Thinking...*
 
@@ -71,6 +72,100 @@ Rel-17 的补充检索文本可参考：[TS 23.501 V17.2.0 检索版本](https:/
 > 一个 UPF 可以支持一种或多种用户面功能。对于给定会话，UPF 可以在适用的架构约束下承担一种或多种用户面角色。UPF 的部署上下文与其支持的功能及会话级角色分别描述。
 
 **用于你当前工作的简明归纳：PSA／UL CL／BP 有明确的 functionality 依据；I-UPF 宜按路径职责描述；V-UPF 宜按部署归属描述。** 不建议把这五项放在同一个、互斥的 NF 类型列表中。
+
+# GTP 其他协议
+*Thinking...*
+
+> **Organizing verified sources**
+> 
+> I’m preparing a concise, useful table based only on standards I can identify confidently. I’m avoiding invented quotations, uncertain clause numbers, and overly specific field names. The main reference is 3GPP TS 29.244 for PFCP and UPF capabilities, supported by broader specifications such as TS 23.501, TS 23.502, and TS 29.510. I’ll clearly distinguish material that helps locate evidence from material that is not a verbatim quotation, while keeping the coverage focused rather than overwhelming.
+
+**有。除了 TS 23.501、TS 23.502，最值得补充的是 TS 29.244、TS 29.510 和 TS 28.541。** 它们分别从 **N4 功能控制、NF 注册／发现、管理信息模型**三个角度提供依据。另有 TS 23.548 等规范在具体业务场景中使用这些概念。
+
+但要区分：**“涉及 PSA／UL CL／BP／I-UPF／V-UPF”不等于“直接把它们定义为 functionality 或 role”。** 有些只是协议实现或部署模型的旁证。
+
+## 1. 建议补查的规范
+
+下面是补充检索表。**未逐字核对的内容按中文概述列出，不作为英文原句引用；也不填入尚未确认的细分章节号。**
+
+| 标准 | 相关章节／检索位置 | 涉及内容 | 对你判断 functionality／role 的价值 |
+|---|---|---|---|
+| **TS 29.244 — Interface between the Control Plane and the User Plane nodes** | **第 5 章功能性描述**；第 7 章 PFCP 消息；第 8 章 IE，重点查 **UP Function Features、PDR、FAR** | UPF 的包检测、转发、能力通告，以及不同用户面路径下的 N4 控制 | **功能实现层面的主要补充依据。** 可以区分“节点支持什么能力”和“SMF 为某会话配置它做什么”。但不能将每个 PFCP 特性位直接等同于 PSA／UL CL／BP 等架构职责 |
+| **TS 29.510 — Network function repository services; Stage 3** | **NFProfile、NFType、UpfInfo** 数据类型及 NF Discovery 查询参数 | UPF 如何作为 NF 注册、提供哪些发现信息、SMF 如何发现候选 UPF | **NF 类型与能力／属性区分的主要旁证。** 标准化 NF 类型包含 `UPF`，UPF 的特定信息通过 profile 中的数据表达；不宜把这些名称直接当作五种并列 NFType |
+| **TS 28.541 — 5G Network Resource Model (NRM); Stage 2 and stage 3** | **UPFFunction** 信息对象类及其属性定义 | 管理系统如何建模 UPF，以及 UPF 的部署／配置属性 | **管理模型层面的补充依据。** 用于检查某项究竟是被建模为 UPF 对象，还是 UPF 的属性。不过，NRM 中的 `Function` 是管理建模术语，不能直接当成“会话 role”的定义 |
+| **TS 23.548 — 5G System Enhancements for Edge Computing; Stage 2** | 边缘业务的流量路由、Local PSA、UL CL／BP 相关条款 | 边缘计算场景中如何利用 PSA 和流量分流机制 | **架构使用语境的补充依据。** 适合查“UPF 承载某功能”以及本地锚点、分流节点之间的关系；不是另一套独立 NF 分类体系 |
+| **TS 29.281 — GPRS Tunnelling Protocol User Plane (GTPv1-U)** | GTP-U 协议功能、隧道及相关路径处理条款 | N3／N9 等用户面路径所采用的隧道协议机制 | **协议机制的间接旁证。** 可用于解释中间转发 UPF 的实际行为，但不建议把它作为 functionality／role 用词判断的主证据 |
+
+已找到的官方发布件：
+
+- [TS 29.244 V15.9.0，ETSI 官方 PDF](https://www.etsi.org/deliver/etsi_TS/129200_129299/129244/15.09.00_60/ts_129244v150900p.pdf)
+- [TS 29.510 V16.15.0，ETSI 官方 PDF](https://www.etsi.org/deliver/etsi_ts/129500_129599/129510/16.15.00_60/ts_129510v161500p.pdf)
+
+以上版本可作为检索入口，**不是声明它们是最新版本**。正式形成引文表时，应尽量统一到你采用的 Release。
+
+## 2. 哪些最值得加入你的证据表？
+
+### A. TS 29.244：看“支持的能力”与“会话配置”如何分开
+
+它最适合回答：
+
+> UPF 支持某种处理能力，与这个 UPF 在某条会话路径中被配置成某种用途，是不是同一件事？
+
+建议重点摘取两组内容：
+
+| 证据组 | 检索关键词 | 可以支持的结论 |
+|---|---|---|
+| **节点能力通告** | `UP Function Features`、PFCP Association Setup | UP 节点可以通告它支持的功能特性 |
+| **会话级控制** | `Packet Detection Rule`、`Forwarding Action Rule`、PFCP Session Establishment／Modification | SMF 通过会话规则配置包检测和转发行为 |
+
+**注意：这里支持的是“能力与会话行为应分层描述”，不能据此声称 PSA、UL CL、BP、I-UPF、V-UPF 都分别有一个同名能力位。** 是否存在某个明确对应的字段，必须逐项核对。
+
+### B. TS 29.510：看“NF 类型”与“UPF 特定信息”如何分开
+
+它最适合支撑：
+
+> **NF type 是 UPF；UPF 的能力、服务范围和其他选择属性，不必另立一个 NF type。**
+
+重点查：
+
+- `NFType`：标准化 NF 类型；
+- `NFProfile`：NF 实例的注册信息；
+- `UpfInfo`：UPF 特定信息；
+- NF Discovery：发现 UPF 使用的筛选条件。
+
+但这个证据有边界：**“没有某个独立 NFType 枚举”只能说明 NRF 接口未把它定义为独立类型，不能单独证明正文一定称它为 `role`。** 要与架构条文一起使用。
+
+### C. TS 28.541：特别适合你做 6G 功能模型
+
+它可以帮助你检查：
+
+> 一个 UPF 管理对象，能否通过属性表达不同功能支持、配置或部署用途，而不拆成多个互斥对象类型？
+
+不过，**目前我没有逐字核验其中是否有直接列举 PSA／UL CL／BP／I-UPF 的属性及其说明**，所以不能提前把具体枚举值写进引文表。建议针对 `UPFFunction` 搜索：
+
+```text
+UPFFunction
+anchor
+classifier
+branching
+intermediate
+role
+```
+
+## 3. 给你的实际建议
+
+如果目的是为 6G UPF 定义准备标准依据，补充材料按这个优先级组织：
+
+1. **29.244：功能能力与会话规则控制；**
+2. **29.510：NF 类型与注册／发现信息；**
+3. **28.541：管理对象与属性建模；**
+4. **23.548：边缘场景中的 PSA／UL CL／BP 使用语境。**
+
+**目前不宜写成“其他规范已经统一规定这五项都是 role”。** 更稳妥的提案表述是：
+
+> 架构规范对具体功能和路径职责进行描述；接口及管理规范则分别以 UPF 的 NF 类型、能力信息、会话控制规则和管理属性表达相关内容。因此，6G 定义宜区分 NF 类型、支持的功能能力、会话路径职责以及部署归属。
+
+这段是**综合分析结论，不是 3GPP 原句**。
 
 # Claulde
 
